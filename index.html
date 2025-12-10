@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AHPV – Bibliothèque</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo-ahpv.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8b4513;
+            --primary-dark: #5d2e0d;
+            --primary-light: #a0522d;
+            --accent-color: #daa520;
+            --accent-light: #f4d03f;
+            --bg-color: #faf8f5;
+            --bg-dark: #f5f0e8;
+            --text-color: #2d2a26;
+            --text-muted: #6b6560;
+            --border-color: #ddd8d0;
+            --success-color: #2e7d32;
+            --warning-color: #f57c00;
+            --danger-color: #c62828;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--bg-color) 0%, var(--bg-dark) 100%);
+            min-height: 100vh;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-section img {
+            height: 50px;
+            width: auto;
+            border-radius: var(--radius-sm);
+            background: white;
+            padding: 3px;
+        }
+
+        .logo-section h1 {
+            font-family: 'Crimson Text', Georgia, serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .header-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+        }
+
+        .header-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .status-saved { color: #90EE90; }
+        .status-unsaved { color: #FFD700; }
+        .status-guest { opacity: 0.8; }
+
+        .header-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.5rem 0.9rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: var(--primary-dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .btn-danger { background: var(--danger-color); color: white; }
+        .btn-success { background: var(--success-color); color: white; }
+        .btn-success:hover { background: #1b5e20; }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Main */
+        main {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* Filters */
+        .filters-section {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .filters-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            padding: 0.5rem 0.7rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            background: white;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+        }
+
+        .search-group {
+            flex: 2;
+            min-width: 250px;
+        }
+
+        .search-group input {
+            padding-left: 2.2rem;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b6560'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: 0.6rem center;
+            background-size: 1.1rem;
+        }
+
+        .actions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .actions-bar .btn {
+            background: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            padding: 0.4rem 0.7rem;
+        }
+
+        .actions-bar .btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .actions-bar .btn-add {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Stats */
+        .stats-bar {
+            display: flex;
+            gap: 1.5rem;
+            padding: 0.8rem 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .stat-item strong {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        /* Table */
+        .table-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        .table-scroll { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        th {
+            padding: 0.8rem;
+            text-align: left;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        th:hover { background: rgba(255,255,255,0.1); }
+        th.sorted-asc::after { content: ' ▲'; font-size: 0.65rem; }
+        th.sorted-desc::after { content: ' ▼'; font-size: 0.65rem; }
+        th.no-sort { cursor: default; }
+        th.no-sort:hover { background: transparent; }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover { background: var(--bg-color); }
+        tbody tr:nth-child(even) { background: rgba(139, 69, 19, 0.02); }
+        tbody tr:nth-child(even):hover { background: var(--bg-color); }
+
+        td {
+            padding: 0.6rem 0.8rem;
+            vertical-align: top;
+        }
+
+        td.numero {
+            font-weight: 600;
+            color: var(--primary-color);
+            text-align: center;
+            width: 60px;
+        }
+
+        td.auteur {
+            color: var(--text-muted);
+            min-width: 150px;
+        }
+
+        td.titre {
+            font-weight: 500;
+            min-width: 250px;
+        }
+
+        td.editeur {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            min-width: 150px;
+        }
+
+        td.theme { min-width: 120px; }
+
+        .theme-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-light) 100%);
+            color: var(--primary-dark);
+            padding: 0.15rem 0.5rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        td.actions {
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.2rem;
+            font-size: 1rem;
+            opacity: 0.5;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .action-btn:hover {
+            opacity: 1;
+            transform: scale(1.15);
+        }
+
+        /* Pagination */
+        .pagination-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            background: var(--bg-color);
+            border-top: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .pagination-info {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .pagination-controls button {
+            padding: 0.4rem 0.6rem;
+            border: 1px solid var(--border-color);
+            background: white;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pagination-controls button:hover:not(:disabled) {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .pagination-controls button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .page-size-select {
+            padding: 0.35rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            max-width: 550px;
+            width: 92%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.25s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            padding: 1.2rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-family: 'Crimson Text', Georgia, serif;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+
+        .modal-close:hover { opacity: 1; }
+
+        .modal-body { padding: 1.2rem; }
+
+        .modal-footer {
+            padding: 0.8rem 1.2rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+        }
+
+        .form-group { margin-bottom: 1rem; }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--text-color);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.6rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-group .hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 2000;
+        }
+
+        .toast {
+            background: var(--primary-dark);
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            margin-top: 0.4rem;
+            animation: toastSlideIn 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .toast.success { background: var(--success-color); }
+        .toast.error { background: var(--danger-color); }
+        .toast.warning { background: var(--warning-color); }
+
+        @keyframes toastSlideIn {
+            from { opacity: 0; transform: translateX(100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state .icon {
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+            opacity: 0.5;
+        }
+
+        mark {
+            background: var(--accent-light);
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+
+        /* Help */
+        .help-content h4 {
+            color: var(--primary-color);
+            margin: 1.2rem 0 0.4rem;
+            font-size: 1rem;
+        }
+
+        .help-content h4:first-child { margin-top: 0; }
+        .help-content ul { margin-left: 1.2rem; margin-bottom: 0.8rem; }
+        .help-content li { margin-bottom: 0.25rem; }
+
+        .help-content kbd {
+            background: var(--bg-dark);
+            padding: 0.15rem 0.4rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            font-family: monospace;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { padding: 0.8rem; }
+            .header-content { flex-direction: column; text-align: center; }
+            .logo-section { flex-direction: column; }
+            .logo-section h1 { font-size: 1.2rem; }
+            main { padding: 1rem; }
+            .filter-group, .search-group { min-width: 100%; }
+            .stats-bar { flex-direction: column; gap: 0.4rem; }
+            th, td { padding: 0.5rem 0.4rem; font-size: 0.8rem; }
+        }
+
+        /* Print */
+        @media print {
+            header, .filters-section, .actions-bar, .pagination-container, td.actions { display: none !important; }
+            main { padding: 0; }
+            .table-container { box-shadow: none; }
+        }
+
+        /* GitHub connection modal specific styles */
+        .github-info {
+            background: var(--bg-color);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .github-info ol {
+            margin-left: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .github-info li { margin-bottom: 0.3rem; }
+
+        .github-info a {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="assets/logo-ahpv.svg" alt="Logo AHPV">
+                <h1>📚 Bibliothèque AHPV</h1>
+            </div>
+            <div class="header-info">
+                <span>📄 bibliotheque.csv</span>
+                <span id="user-status" class="status-guest">🔓 Invité</span>
+                <span id="save-status" class="status-saved">✓ Sauvegardé</span>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-success" id="btn-save" onclick="saveToGitHub()" style="display:none;">
+                    💾 Sauvegarder
+                </button>
+                <button class="btn btn-primary" id="btn-login" onclick="showLoginModal()">
+                    🔐 Connexion
+                </button>
+                <button class="btn btn-secondary" id="btn-logout" onclick="logout()" style="display:none;">
+                    📕 Déconnexion
+                </button>
+                <button class="btn btn-secondary" onclick="showHelp()">❓ Aide</button>
+                <a href="https://mich59139.github.io/AHPV/" class="btn btn-secondary" target="_blank">📰 Articles</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="filters-section">
+            <div class="filters-row">
+                <div class="filter-group">
+                    <label for="filter-theme">Thème</label>
+                    <select id="filter-theme">
+                        <option value="">(tous)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-editeur">Éditeur</label>
+                    <select id="filter-editeur">
+                        <option value="">(tous)</option>
+                    </select>
+                </div>
+                <div class="filter-group search-group">
+                    <label for="search-input">Recherche</label>
+                    <input type="text" id="search-input" placeholder="Rechercher dans les titres, auteurs...">
+                </div>
+            </div>
+            <div class="actions-bar">
+                <button class="btn" onclick="resetFilters()">↺ Réinitialiser</button>
+                <button class="btn btn-add" onclick="showAddModal()">➕ Ajouter</button>
+                <button class="btn" onclick="exportCSV()">⬇️ CSV</button>
+                <button class="btn" onclick="exportCSVAll()">⬇️ CSV (Tout)</button>
+                <button class="btn" onclick="window.print()">🖨️ Imprimer</button>
+            </div>
+        </section>
+
+        <div class="stats-bar">
+            <div class="stat-item"><strong id="total-livres">0</strong><span>livres</span></div>
+            <div class="stat-item"><strong id="filtered-livres">0</strong><span>affichés</span></div>
+            <div class="stat-item"><strong id="total-auteurs">0</strong><span>auteurs</span></div>
+            <div class="stat-item"><strong id="total-themes">0</strong><span>thèmes</span></div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-scroll">
+                <table id="books-table">
+                    <thead>
+                        <tr>
+                            <th data-sort="numero" class="sorted-asc">N°</th>
+                            <th data-sort="auteur">Auteur</th>
+                            <th data-sort="titre">Titre</th>
+                            <th data-sort="editeur">Éditeur</th>
+                            <th data-sort="theme">Thème</th>
+                            <th class="no-sort">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="books-body"></tbody>
+                </table>
+            </div>
+            <div class="pagination-container">
+                <div class="pagination-info">
+                    Afficher :
+                    <select class="page-size-select" id="page-size">
+                        <option value="25">25</option>
+                        <option value="50" selected>50</option>
+                        <option value="100">100</option>
+                        <option value="all">Tous</option>
+                    </select>
+                </div>
+                <div class="pagination-controls">
+                    <button id="btn-first" onclick="goToPage(1)">⏮</button>
+                    <button id="btn-prev" onclick="goToPage(currentPage - 1)">◀</button>
+                    <span class="page-info" id="page-info">—</span>
+                    <button id="btn-next" onclick="goToPage(currentPage + 1)">▶</button>
+                    <button id="btn-last" onclick="goToPage(totalPages)">⏭</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="modal-login">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>🔐 Connexion GitHub</h2>
+                <button class="modal-close" onclick="closeModal('modal-login')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="github-info">
+                    <strong>Pour modifier et sauvegarder :</strong>
+                    <ol>
+                        <li>Allez sur <a href="https://github.com/settings/tokens" target="_blank">GitHub → Settings → Tokens</a></li>
+                        <li>Cliquez "Generate new token (classic)"</li>
+                        <li>Cochez <strong>repo</strong> (accès complet)</li>
+                        <li>Générez et copiez le token</li>
+                    </ol>
+                </div>
+                <form id="login-form" onsubmit="return doLogin(event)">
+                    <div class="form-group">
+                        <label for="github-token">Token GitHub</label>
+                        <input type="password" id="github-token" placeholder="ghp_xxxxxxxxxxxx" required>
+                        <div class="hint">Le token est stocké uniquement dans votre navigateur</div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('modal-login')">Annuler</button>
+                <button class="btn btn-success" onclick="doLogin(event)">🔐 Se connecter</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal-overlay" id="modal-add">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Ajouter un livre</h2>
+                <button class="modal-close" onclick="closeModal('modal-add')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="book-form">
+                    <input type="hidden" id="edit-index">
+                    <div class="form-group">
+                        <label for="input-numero">Numéro *</label>
+                        <input type="number" id="input-numero" required min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="input-auteur">Auteur(s)</label>
+                        <input type="text" id="input-auteur" placeholder="NOM Prénom">
+                        <div class="hint">Format: NOM Prénom</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="input-titre">Titre *</label>
+                        <input type="text" id="input-titre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="input-editeur">Éditeur</label>
+                        <input type="text" id="input-editeur" list="editeur-list">
+                        <datalist id="editeur-list"></datalist>
+                    </div>
+                    <div class="form-group">
+                        <label for="input-theme">Thème</label>
+                        <input type="text" id="input-theme" list="theme-list">
+                        <datalist id="theme-list"></datalist>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('modal-add')">Annuler</button>
+                <button class="btn btn-success" onclick="saveBook()">💾 Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Modal -->
+    <div class="modal-overlay" id="modal-delete">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>⚠️ Confirmer la suppression</h2>
+                <button class="modal-close" onclick="closeModal('modal-delete')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Voulez-vous vraiment supprimer ce livre ?</p>
+                <p><strong id="delete-book-info"></strong></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('modal-delete')">Annuler</button>
+                <button class="btn btn-danger" onclick="confirmDelete()">🗑️ Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal-overlay" id="modal-help">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>❓ Aide</h2>
+                <button class="modal-close" onclick="closeModal('modal-help')">&times;</button>
+            </div>
+            <div class="modal-body help-content">
+                <h4>📚 Consultation</h4>
+                <ul>
+                    <li><strong>Recherche :</strong> tapez dans le champ pour filtrer</li>
+                    <li><strong>Tri :</strong> cliquez sur un en-tête de colonne</li>
+                    <li><strong>Filtres :</strong> utilisez les menus déroulants</li>
+                </ul>
+
+                <h4>✏️ Modification (connecté)</h4>
+                <ul>
+                    <li><strong>Ajouter :</strong> bouton ➕ Ajouter</li>
+                    <li><strong>Modifier :</strong> cliquez sur ✏️</li>
+                    <li><strong>Supprimer :</strong> cliquez sur 🗑️</li>
+                    <li><strong>Sauvegarder :</strong> bouton 💾 (après modification)</li>
+                </ul>
+
+                <h4>⌨️ Raccourcis</h4>
+                <ul>
+                    <li><kbd>Ctrl</kbd> + <kbd>K</kbd> : Recherche</li>
+                    <li><kbd>Ctrl</kbd> + <kbd>N</kbd> : Nouveau livre</li>
+                    <li><kbd>Ctrl</kbd> + <kbd>S</kbd> : Sauvegarder</li>
+                    <li><kbd>Échap</kbd> : Fermer</li>
+                </ul>
+
+                <h4>💾 Sauvegarde GitHub</h4>
+                <ul>
+                    <li>Connectez-vous avec un token GitHub</li>
+                    <li>Vos modifications sont envoyées sur GitHub</li>
+                    <li>Le site se met à jour automatiquement</li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal('modal-help')">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script>
+        // ==================== CONFIGURATION ====================
+        const CONFIG = {
+            owner: 'mich59139',           // ← Votre username GitHub
+            repo: 'bibliotheque-ahpv',    // ← Nom du dépôt
+            branch: 'main',
+            csvPath: 'data/bibliotheque.csv'
+        };
+
+        // ==================== STATE ====================
+        let allBooks = [];
+        let filteredBooks = [];
+        let currentPage = 1;
+        let pageSize = 50;
+        let totalPages = 1;
+        let sortColumn = 'numero';
+        let sortDirection = 'asc';
+        let deleteIndex = null;
+        let hasChanges = false;
+        let githubToken = localStorage.getItem('github_token') || null;
+        let fileSha = null;
+
+        // ==================== INIT ====================
+        document.addEventListener('DOMContentLoaded', async () => {
+            checkAuth();
+            await loadData();
+            setupEventListeners();
+        });
+
+        // ==================== AUTH ====================
+        function checkAuth() {
+            if (githubToken) {
+                document.getElementById('btn-login').style.display = 'none';
+                document.getElementById('btn-logout').style.display = '';
+                document.getElementById('btn-save').style.display = '';
+                document.getElementById('user-status').textContent = '🔒 Connecté';
+                document.getElementById('user-status').className = 'status-saved';
+            } else {
+                document.getElementById('btn-login').style.display = '';
+                document.getElementById('btn-logout').style.display = 'none';
+                document.getElementById('btn-save').style.display = 'none';
+                document.getElementById('user-status').textContent = '🔓 Invité';
+                document.getElementById('user-status').className = 'status-guest';
+            }
+        }
+
+        function showLoginModal() {
+            document.getElementById('github-token').value = '';
+            document.getElementById('modal-login').classList.add('active');
+            document.getElementById('github-token').focus();
+        }
+
+        async function doLogin(e) {
+            if (e) e.preventDefault();
+            const token = document.getElementById('github-token').value.trim();
+            if (!token) {
+                showToast('Veuillez entrer un token', 'error');
+                return false;
+            }
+
+            // Test token
+            try {
+                const res = await fetch('https://api.github.com/user', {
+                    headers: { 'Authorization': `token ${token}` }
+                });
+                if (!res.ok) throw new Error('Token invalide');
+                
+                const user = await res.json();
+                githubToken = token;
+                localStorage.setItem('github_token', token);
+                closeModal('modal-login');
+                checkAuth();
+                showToast(`Connecté en tant que ${user.login}`, 'success');
+            } catch (err) {
+                showToast('Token invalide ou erreur de connexion', 'error');
+            }
+            return false;
+        }
+
+        function logout() {
+            githubToken = null;
+            localStorage.removeItem('github_token');
+            checkAuth();
+            showToast('Déconnecté');
+        }
+
+        // ==================== DATA LOADING ====================
+        async function loadData() {
+            try {
+                // Try GitHub first if connected
+                if (githubToken) {
+                    const res = await fetch(
+                        `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${CONFIG.csvPath}`,
+                        { headers: { 'Authorization': `token ${githubToken}` } }
+                    );
+                    if (res.ok) {
+                        const data = await res.json();
+                        fileSha = data.sha;
+                        const content = atob(data.content);
+                        parseCSV(content);
+                        showToast('Données chargées depuis GitHub', 'success');
+                        return;
+                    }
+                }
+
+                // Fallback to local file
+                const res = await fetch('data/bibliotheque.csv');
+                if (!res.ok) throw new Error('Fichier non trouvé');
+                const text = await res.text();
+                parseCSV(text);
+                showToast('Catalogue chargé', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Erreur de chargement', 'error');
+                document.getElementById('books-body').innerHTML = `
+                    <tr><td colspan="6" class="empty-state">
+                        <div class="icon">📚</div>
+                        <h3>Impossible de charger le catalogue</h3>
+                    </td></tr>`;
+            }
+        }
+
+        function parseCSV(text) {
+            allBooks = [];
+            const lines = text.trim().split('\n');
+            
+            // Skip header
+            for (let i = 1; i < lines.length; i++) {
+                const line = lines[i].trim();
+                if (!line) continue;
+                
+                const cols = parseCSVLine(line);
+                if (cols.length >= 3 && cols[0]) {
+                    allBooks.push({
+                        numero: parseInt(cols[0]) || 0,
+                        auteur: cols[1] || '',
+                        titre: cols[2] || '',
+                        editeur: cols[3] || '',
+                        theme: cols[4] || ''
+                    });
+                }
+            }
+
+            allBooks.sort((a, b) => a.numero - b.numero);
+            populateFilters();
+            applyFilters();
+            updateStats();
+        }
+
+        function parseCSVLine(line) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+            
+            for (let i = 0; i < line.length; i++) {
+                const char = line[i];
+                if (char === '"') {
+                    if (inQuotes && line[i + 1] === '"') {
+                        current += '"';
+                        i++;
+                    } else {
+                        inQuotes = !inQuotes;
+                    }
+                } else if (char === ';' && !inQuotes) {
+                    result.push(current);
+                    current = '';
+                } else {
+                    current += char;
+                }
+            }
+            result.push(current);
+            return result;
+        }
+
+        // ==================== GITHUB SAVE ====================
+        async function saveToGitHub() {
+            if (!githubToken) {
+                showToast('Connectez-vous d\'abord', 'warning');
+                return;
+            }
+
+            const btn = document.getElementById('btn-save');
+            btn.disabled = true;
+            btn.innerHTML = '⏳ Sauvegarde...';
+
+            try {
+                // Generate CSV
+                const csv = generateCSV();
+                const content = btoa(unescape(encodeURIComponent(csv)));
+
+                // Get current SHA
+                const getRes = await fetch(
+                    `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${CONFIG.csvPath}`,
+                    { headers: { 'Authorization': `token ${githubToken}` } }
+                );
+                
+                let sha = fileSha;
+                if (getRes.ok) {
+                    const data = await getRes.json();
+                    sha = data.sha;
+                }
+
+                // PUT request
+                const putRes = await fetch(
+                    `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${CONFIG.csvPath}`,
+                    {
+                        method: 'PUT',
+                        headers: {
+                            'Authorization': `token ${githubToken}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            message: `📚 MAJ bibliothèque - ${new Date().toLocaleString('fr-FR')}`,
+                            content: content,
+                            sha: sha,
+                            branch: CONFIG.branch
+                        })
+                    }
+                );
+
+                if (!putRes.ok) {
+                    const err = await putRes.json();
+                    throw new Error(err.message || 'Erreur GitHub');
+                }
+
+                const result = await putRes.json();
+                fileSha = result.content.sha;
+                
+                hasChanges = false;
+                updateSaveStatus();
+                showToast('✅ Sauvegardé sur GitHub !', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Erreur: ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '💾 Sauvegarder';
+            }
+        }
+
+        function generateCSV() {
+            const lines = ['numero;auteur;titre;editeur;theme'];
+            
+            const sorted = [...allBooks].sort((a, b) => a.numero - b.numero);
+            
+            for (const book of sorted) {
+                const row = [
+                    book.numero,
+                    escapeCSV(book.auteur),
+                    escapeCSV(book.titre),
+                    escapeCSV(book.editeur),
+                    escapeCSV(book.theme)
+                ];
+                lines.push(row.join(';'));
+            }
+            
+            return lines.join('\n');
+        }
+
+        function escapeCSV(str) {
+            if (!str) return '';
+            if (str.includes(';') || str.includes('"') || str.includes('\n')) {
+                return '"' + str.replace(/"/g, '""') + '"';
+            }
+            return str;
+        }
+
+        function markChanged() {
+            hasChanges = true;
+            updateSaveStatus();
+        }
+
+        function updateSaveStatus() {
+            const el = document.getElementById('save-status');
+            if (hasChanges) {
+                el.textContent = '⚠ Non sauvegardé';
+                el.className = 'status-unsaved';
+            } else {
+                el.textContent = '✓ Sauvegardé';
+                el.className = 'status-saved';
+            }
+        }
+
+        // ==================== FILTERS ====================
+        function populateFilters() {
+            const themeSelect = document.getElementById('filter-theme');
+            const editeurSelect = document.getElementById('filter-editeur');
+            const themeDatalist = document.getElementById('theme-list');
+            const editeurDatalist = document.getElementById('editeur-list');
+
+            themeSelect.innerHTML = '<option value="">(tous)</option>';
+            editeurSelect.innerHTML = '<option value="">(tous)</option>';
+            themeDatalist.innerHTML = '';
+            editeurDatalist.innerHTML = '';
+
+            const themes = [...new Set(allBooks.map(b => b.theme).filter(t => t))].sort();
+            themes.forEach(t => {
+                themeSelect.appendChild(new Option(t, t));
+                themeDatalist.appendChild(new Option(t));
+            });
+
+            const editeurs = [...new Set(allBooks.map(b => b.editeur).filter(e => e))].sort();
+            editeurs.slice(0, 100).forEach(e => {
+                editeurSelect.appendChild(new Option(e, e));
+            });
+            editeurs.forEach(e => editeurDatalist.appendChild(new Option(e)));
+        }
+
+        function setupEventListeners() {
+            // Search
+            let timeout;
+            document.getElementById('search-input').addEventListener('input', () => {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => { currentPage = 1; applyFilters(); }, 150);
+            });
+
+            // Filters
+            document.getElementById('filter-theme').addEventListener('change', () => { currentPage = 1; applyFilters(); });
+            document.getElementById('filter-editeur').addEventListener('change', () => { currentPage = 1; applyFilters(); });
+
+            // Page size
+            document.getElementById('page-size').addEventListener('change', (e) => {
+                pageSize = e.target.value === 'all' ? Infinity : parseInt(e.target.value);
+                currentPage = 1;
+                renderTable();
+            });
+
+            // Sort
+            document.querySelectorAll('th[data-sort]').forEach(th => {
+                th.addEventListener('click', () => {
+                    const col = th.dataset.sort;
+                    if (sortColumn === col) {
+                        sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        sortColumn = col;
+                        sortDirection = 'asc';
+                    }
+                    updateSortIndicators();
+                    applyFilters();
+                });
+            });
+
+            // Keyboard
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.key === 'k') {
+                    e.preventDefault();
+                    document.getElementById('search-input').focus();
+                }
+                if (e.ctrlKey && e.key === 'n') {
+                    e.preventDefault();
+                    showAddModal();
+                }
+                if (e.ctrlKey && e.key === 's') {
+                    e.preventDefault();
+                    if (githubToken && hasChanges) saveToGitHub();
+                }
+                if (e.key === 'Escape') closeAllModals();
+            });
+
+            // Modal overlay click
+            document.querySelectorAll('.modal-overlay').forEach(m => {
+                m.addEventListener('click', (e) => {
+                    if (e.target === m) m.classList.remove('active');
+                });
+            });
+
+            // Warn before leaving with unsaved changes
+            window.addEventListener('beforeunload', (e) => {
+                if (hasChanges) {
+                    e.preventDefault();
+                    e.returnValue = '';
+                }
+            });
+        }
+
+        function applyFilters() {
+            const search = document.getElementById('search-input').value.toLowerCase().trim();
+            const theme = document.getElementById('filter-theme').value;
+            const editeur = document.getElementById('filter-editeur').value;
+
+            filteredBooks = allBooks.filter(b => {
+                if (theme && b.theme !== theme) return false;
+                if (editeur && b.editeur !== editeur) return false;
+                if (search) {
+                    const text = [b.titre, b.auteur, b.editeur, b.theme, String(b.numero)].join(' ').toLowerCase();
+                    const terms = search.split(/\s+/);
+                    if (!terms.every(t => text.includes(t))) return false;
+                }
+                return true;
+            });
+
+            // Sort
+            filteredBooks.sort((a, b) => {
+                let va = a[sortColumn];
+                let vb = b[sortColumn];
+                if (sortColumn === 'numero') {
+                    va = parseInt(va) || 0;
+                    vb = parseInt(vb) || 0;
+                } else {
+                    va = (va || '').toLowerCase();
+                    vb = (vb || '').toLowerCase();
+                }
+                if (va < vb) return sortDirection === 'asc' ? -1 : 1;
+                if (va > vb) return sortDirection === 'asc' ? 1 : -1;
+                return 0;
+            });
+
+            document.getElementById('filtered-livres').textContent = filteredBooks.length;
+            renderTable();
+        }
+
+        function updateSortIndicators() {
+            document.querySelectorAll('th[data-sort]').forEach(th => {
+                th.classList.remove('sorted-asc', 'sorted-desc');
+                if (th.dataset.sort === sortColumn) {
+                    th.classList.add(sortDirection === 'asc' ? 'sorted-asc' : 'sorted-desc');
+                }
+            });
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('books-body');
+            const search = document.getElementById('search-input').value.toLowerCase().trim();
+
+            totalPages = pageSize === Infinity ? 1 : Math.ceil(filteredBooks.length / pageSize);
+            if (currentPage > totalPages) currentPage = Math.max(1, totalPages);
+
+            const start = pageSize === Infinity ? 0 : (currentPage - 1) * pageSize;
+            const end = pageSize === Infinity ? filteredBooks.length : start + pageSize;
+            const page = filteredBooks.slice(start, end);
+
+            if (page.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="empty-state">
+                    <div class="icon">🔍</div>
+                    <h3>Aucun livre trouvé</h3>
+                </td></tr>`;
+            } else {
+                tbody.innerHTML = page.map((b, i) => {
+                    const idx = allBooks.indexOf(b);
+                    return `<tr>
+                        <td class="numero">${b.numero}</td>
+                        <td class="auteur">${highlight(esc(b.auteur), search) || '—'}</td>
+                        <td class="titre">${highlight(esc(b.titre), search)}</td>
+                        <td class="editeur">${highlight(esc(b.editeur), search) || '—'}</td>
+                        <td class="theme">${b.theme ? `<span class="theme-tag">${highlight(esc(b.theme), search)}</span>` : ''}</td>
+                        <td class="actions">
+                            <button class="action-btn" onclick="editBook(${idx})" title="Modifier">✏️</button>
+                            <button class="action-btn" onclick="deleteBook(${idx})" title="Supprimer">🗑️</button>
+                        </td>
+                    </tr>`;
+                }).join('');
+            }
+
+            updatePagination();
+        }
+
+        function updatePagination() {
+            const info = document.getElementById('page-info');
+            info.textContent = pageSize === Infinity || totalPages <= 1 
+                ? `${filteredBooks.length} livres`
+                : `${currentPage} / ${totalPages}`;
+
+            document.getElementById('btn-first').disabled = currentPage <= 1;
+            document.getElementById('btn-prev').disabled = currentPage <= 1;
+            document.getElementById('btn-next').disabled = currentPage >= totalPages;
+            document.getElementById('btn-last').disabled = currentPage >= totalPages;
+        }
+
+        function goToPage(p) {
+            currentPage = Math.max(1, Math.min(p, totalPages));
+            renderTable();
+            document.querySelector('.table-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateStats() {
+            document.getElementById('total-livres').textContent = allBooks.length;
+            document.getElementById('filtered-livres').textContent = filteredBooks.length;
+            document.getElementById('total-auteurs').textContent = new Set(allBooks.map(b => b.auteur).filter(a => a)).size;
+            document.getElementById('total-themes').textContent = new Set(allBooks.map(b => b.theme).filter(t => t)).size;
+        }
+
+        // ==================== HELPERS ====================
+        function esc(s) {
+            if (!s) return '';
+            const d = document.createElement('div');
+            d.textContent = s;
+            return d.innerHTML;
+        }
+
+        function highlight(text, search) {
+            if (!search || !text) return text;
+            const terms = search.split(/\s+/).filter(t => t.length > 1);
+            if (!terms.length) return text;
+            const re = new RegExp(`(${terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+            return text.replace(re, '<mark>$1</mark>');
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('filter-theme').value = '';
+            document.getElementById('filter-editeur').value = '';
+            sortColumn = 'numero';
+            sortDirection = 'asc';
+            currentPage = 1;
+            updateSortIndicators();
+            applyFilters();
+            showToast('Filtres réinitialisés');
+        }
+
+        // ==================== CRUD ====================
+        function showAddModal() {
+            document.getElementById('modal-title').textContent = 'Ajouter un livre';
+            document.getElementById('book-form').reset();
+            document.getElementById('edit-index').value = '';
+            const maxNum = Math.max(...allBooks.map(b => b.numero), 0);
+            document.getElementById('input-numero').value = maxNum + 1;
+            document.getElementById('modal-add').classList.add('active');
+            document.getElementById('input-auteur').focus();
+        }
+
+        function editBook(idx) {
+            const book = allBooks[idx];
+            if (!book) return;
+            document.getElementById('modal-title').textContent = 'Modifier le livre';
+            document.getElementById('edit-index').value = idx;
+            document.getElementById('input-numero').value = book.numero;
+            document.getElementById('input-auteur').value = book.auteur;
+            document.getElementById('input-titre').value = book.titre;
+            document.getElementById('input-editeur').value = book.editeur;
+            document.getElementById('input-theme').value = book.theme;
+            document.getElementById('modal-add').classList.add('active');
+            document.getElementById('input-titre').focus();
+        }
+
+        function saveBook() {
+            const idx = document.getElementById('edit-index').value;
+            const numero = parseInt(document.getElementById('input-numero').value);
+            const titre = document.getElementById('input-titre').value.trim();
+
+            if (!numero || !titre) {
+                showToast('Numéro et titre requis', 'error');
+                return;
+            }
+
+            // Check duplicate numero
+            const dup = allBooks.findIndex((b, i) => b.numero === numero && i !== parseInt(idx));
+            if (dup >= 0 && idx === '') {
+                showToast('Ce numéro existe déjà', 'error');
+                return;
+            }
+
+            const book = {
+                numero: numero,
+                auteur: document.getElementById('input-auteur').value.trim(),
+                titre: titre,
+                editeur: document.getElementById('input-editeur').value.trim(),
+                theme: document.getElementById('input-theme').value.trim()
+            };
+
+            if (idx !== '') {
+                allBooks[parseInt(idx)] = book;
+                showToast('Livre modifié', 'success');
+            } else {
+                allBooks.push(book);
+                allBooks.sort((a, b) => a.numero - b.numero);
+                showToast('Livre ajouté', 'success');
+            }
+
+            markChanged();
+            closeModal('modal-add');
+            populateFilters();
+            applyFilters();
+            updateStats();
+        }
+
+        function deleteBook(idx) {
+            const book = allBooks[idx];
+            if (!book) return;
+            deleteIndex = idx;
+            document.getElementById('delete-book-info').textContent = `N°${book.numero} - ${book.titre}`;
+            document.getElementById('modal-delete').classList.add('active');
+        }
+
+        function confirmDelete() {
+            if (deleteIndex === null) return;
+            allBooks.splice(deleteIndex, 1);
+            deleteIndex = null;
+            markChanged();
+            closeModal('modal-delete');
+            populateFilters();
+            applyFilters();
+            updateStats();
+            showToast('Livre supprimé', 'success');
+        }
+
+        // ==================== EXPORT ====================
+        function exportCSV() {
+            downloadCSV(filteredBooks, 'bibliotheque_filtre.csv');
+            showToast(`${filteredBooks.length} livres exportés`);
+        }
+
+        function exportCSVAll() {
+            downloadCSV(allBooks, 'bibliotheque_complet.csv');
+            showToast(`${allBooks.length} livres exportés`);
+        }
+
+        function downloadCSV(data, filename) {
+            const BOM = '\uFEFF';
+            const lines = ['numero;auteur;titre;editeur;theme'];
+            data.forEach(b => {
+                lines.push([b.numero, escapeCSV(b.auteur), escapeCSV(b.titre), escapeCSV(b.editeur), escapeCSV(b.theme)].join(';'));
+            });
+            const blob = new Blob([BOM + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // ==================== MODALS ====================
+        function showHelp() {
+            document.getElementById('modal-help').classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+        }
+
+        // ==================== TOAST ====================
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = msg;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 250);
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
